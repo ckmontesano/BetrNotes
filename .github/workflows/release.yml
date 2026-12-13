@@ -31,13 +31,13 @@ jobs:
           # Reuse the release if this tag already has one; otherwise create a draft.
           # Take the id from GitHub's reply: a just-created draft can be missing from
           # the release list for a few seconds.
-          id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq .id 2>/dev/null || true)
-          if [ -z "$id" ]; then
+          # gh prints the error body on a 404, so go by its exit status, not its output.
+          if ! id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq .id 2>/dev/null); then
             id=$(gh api -X POST "repos/$GITHUB_REPOSITORY/releases" \
               -f tag_name="$TAG" -f name="BetrNotes ${TAG#v}" \
               -F draft=true -F generate_release_notes=true --jq .id)
           fi
-          test -n "$id" || { echo "::error::Could not create or find the release for $TAG"; exit 1; }
+          [[ "$id" =~ ^[0-9]+$ ]] || { echo "::error::Could not create or find the release for $TAG"; exit 1; }
           echo "Release id: $id"
           echo "id=$id" >> "$GITHUB_OUTPUT"
 
