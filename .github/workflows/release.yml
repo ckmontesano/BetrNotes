@@ -28,11 +28,17 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft \
-              --title "BetrNotes ${TAG#v}" --generate-notes --verify-tag
+          # Reuse the release if this tag already has one; otherwise create a draft.
+          # Take the id from GitHub's reply: a just-created draft can be missing from
+          # the release list for a few seconds.
+          id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq .id 2>/dev/null || true)
+          if [ -z "$id" ]; then
+            id=$(gh api -X POST "repos/$GITHUB_REPOSITORY/releases" \
+              -f tag_name="$TAG" -f name="BetrNotes ${TAG#v}" \
+              -F draft=true -F generate_release_notes=true --jq .id)
           fi
-          id=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq ".[] | select(.tag_name == \"$TAG\") | .id" | head -1)
+          test -n "$id" || { echo "::error::Could not create or find the release for $TAG"; exit 1; }
+          echo "Release id: $id"
           echo "id=$id" >> "$GITHUB_OUTPUT"
 
   build:
@@ -98,4 +104,9 @@ jobs:
     steps:
       - env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+        run: |
+          id=${{ needs.create-release.outputs.release_id }}
+          count=$(gh api "repos/$GITHUB_REPOSITORY/releases/$id/assets" --jq length)
+          echo "$count files attached"
+          test "$count" -gt 0 || { echo "::error::No installers were uploaded; leaving the release as a draft"; exit 1; }
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$id" -F draft=false -f make_latest=true --jq .html_url
