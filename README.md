@@ -55,10 +55,10 @@ Get the latest build from the [Releases page](https://github.com/ckmontesano/Bet
 | Linux | `.AppImage`, `.deb` (Debian, Ubuntu) or `.rpm` (Fedora) |
 
 > [!NOTE]
-> The builds aren't code-signed yet, so the first launch needs one extra step:
+> The builds aren't signed with an Apple or Microsoft developer certificate yet, so the first launch needs one extra step:
 >
-> - **macOS:** if it says the app "is damaged" or "can't be opened", move it to Applications and run
->   `xattr -dr com.apple.quarantine /Applications/BetrNotes.app`, or right-click the app and choose **Open**.
+> - **macOS:** open the `.dmg` and drag BetrNotes to Applications. The first time you open it, macOS says it can't verify the developer: click **Done**, then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. You only need to do this once.
+>   If you prefer the Terminal, `xattr -dr com.apple.quarantine /Applications/BetrNotes.app` does the same.
 > - **Windows:** if SmartScreen appears, click **More info → Run anyway**.
 
 ## Where things live
