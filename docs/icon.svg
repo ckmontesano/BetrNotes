@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#34342F"/>
+      <stop offset="1" stop-color="#191918"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#ECEBE6"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <!-- Rounded square on Apple's 824px icon grid -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <rect x="100.5" y="100.5" width="823" height="823" rx="184.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <!-- A note page with a folded corner -->
+  <g filter="url(#shadow)">
+    <path d="M300 236h318l118 118v406a28 28 0 0 1-28 28H300a28 28 0 0 1-28-28V264a28 28 0 0 1 28-28z" fill="url(#page)"/>
+    <path d="M618 236v90a28 28 0 0 0 28 28h90z" fill="#D6D4CC"/>
+  </g>
+  <!-- The B, set on the page -->
+  <path fill="#1F1F1E" d="M372 380h132c70 0 114 34 114 90 0 37-21 64-54 75 43 10 70 41 70 85 0 62-49 100-125 100H372V380zm70 58v86h50c33 0 52-16 52-43s-19-43-52-43h-50zm0 140v92h60c36 0 57-17 57-46s-21-46-57-46h-60z"/>
+  <!-- Accent underline, the design's blue -->
+  <rect x="372" y="756" width="168" height="22" rx="11" fill="#2F5BD3"/>
+</svg>
