@@ -1,6 +1,6 @@
 [package]
 name = "betrnotes"
-version = "0.1.1"
+version = "0.1.2"
 description = "Plain-Markdown notes app"
 authors = []
 license = "MIT"

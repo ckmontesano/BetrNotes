@@ -174,13 +174,14 @@ const listItemView = $view(listItemSchema.node, () => (node, view, getPos) => {
         box.contentEditable = 'false'
         box.setAttribute('aria-label', 'Done')
         box.addEventListener('mousedown', (e) => e.preventDefault())
-        box.addEventListener('click', (e) => {
-          e.preventDefault()
+        // Not a prevented click: the browser would put the box back to its old state afterwards.
+        box.addEventListener('change', (e) => {
+          const checked = (e.currentTarget as HTMLInputElement).checked
           const pos = getPos()
           if (pos == null) return
           const cur = view.state.doc.nodeAt(pos)
           if (!cur) return
-          view.dispatch(view.state.tr.setNodeMarkup(pos, undefined, { ...cur.attrs, checked: !cur.attrs.checked }))
+          view.dispatch(view.state.tr.setNodeMarkup(pos, undefined, { ...cur.attrs, checked }))
         })
         li.prepend(box)
       }
